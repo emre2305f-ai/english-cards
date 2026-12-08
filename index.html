@@ -1,0 +1,50 @@
+---
+layout: null
+---
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111a33">
+<title>Emre'nin İngilizce Kütüphanesi</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1527;--panel:#17213a;--text:#f6f8ff;--muted:#aebad4;--accent:#a7e5d0;--line:rgba(255,255,255,.1)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#253a5c 0,transparent 32%),radial-gradient(circle at 0% 25%,#193344 0,transparent 30%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}a{color:inherit}main{width:min(1120px,calc(100% - 38px));margin:auto}.nav{display:flex;align-items:center;justify-content:space-between;padding:28px 0;gap:16px}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.03em}.brand-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#a7e5d0;color:#153344;font-size:20px}.nav a,.upload{border:1px solid var(--line);text-decoration:none;border-radius:12px;padding:10px 15px;color:#d5e1f5;font-size:14px;font-weight:650}.hero{padding:55px 0 42px;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:end}.eyebrow{color:var(--accent);font-size:12px;letter-spacing:.18em;font-weight:800;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;letter-spacing:-.045em;margin:17px 0}.hero h1 span{color:#a7e5d0}.hero p{max-width:620px;color:var(--muted);font-size:17px;line-height:1.7;margin:0}.hero-badge{font-size:70px;transform:rotate(-8deg);filter:drop-shadow(0 15px 25px #0005)}.tools{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:12px 0 24px}.search{position:relative;flex:1}.search span{position:absolute;left:17px;top:14px;color:#b5c6db;font-size:20px}.search input{width:100%;border:1px solid var(--line);outline:none;background:#18243d;color:white;padding:17px 17px 17px 50px;border-radius:15px;font:inherit}.search input:focus{border-color:#a7e5d0;box-shadow:0 0 0 3px #a7e5d026}.count{color:var(--muted);font-size:14px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.word-card{min-height:173px;padding:21px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#1c2a45,#152037);text-decoration:none;display:flex;flex-direction:column;gap:12px;transition:transform .18s,border-color .18s}.word-card:hover{transform:translateY(-4px);border-color:#a7e5d0a8}.word-card:focus-visible{outline:3px solid #a7e5d0;outline-offset:3px}.letter{display:grid;place-items:center;border-radius:12px;background:#a7e5d021;color:#a7e5d0;width:42px;height:42px;font-size:21px;font-weight:800}.word-card h2{font-size:19px;line-height:1.3;margin:0;overflow-wrap:anywhere}.word-card small{margin-top:auto;color:#b3c4d9}.empty{margin-top:14px;padding:35px;border:1px dashed #536581;border-radius:18px;text-align:center;color:var(--muted);line-height:1.7}.empty strong{display:block;font-size:19px;color:white;margin-bottom:5px}.empty a{color:#a7e5d0}.upload{display:inline-block;margin-top:8px}.foot{border-top:1px solid var(--line);margin:70px 0 0;padding:24px 0 35px;display:flex;justify-content:space-between;gap:20px;color:#92a4bf;font-size:13px}[hidden]{display:none!important}@media(max-width:600px){.hero{padding:38px 0 28px}.hero-badge{display:none}.tools{align-items:stretch;flex-direction:column}.grid{grid-template-columns:1fr 1fr}.word-card{min-height:150px;padding:16px}.word-card h2{font-size:16px}.foot{flex-direction:column}.nav a{font-size:12px;padding:9px}}
+</style>
+</head>
+<body>
+<main>
+<header class="nav"><div class="brand"><span class="brand-icon">✦</span> ENGLISH LIBRARY</div><a href="https://github.com/emre2305f-ai/english-cards/upload/main/kartlar">＋ Kart yükle</a></header>
+<section class="hero"><div><div class="eyebrow">KENDİ TEMPONDA ÖĞREN</div><h1>Merhaba Emre,<br><span>kelimelerin burada.</span></h1><p>Çalıştığın kelimeler ve kalıplar tek bir yerde. Bir kart seç, aç ve öğrenmeye devam et.</p></div><div class="hero-badge" aria-hidden="true">📚</div></section>
+<section aria-labelledby="collection-title"><h2 id="collection-title">Kelime kütüphanem</h2><div class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Bir kelime veya kalıp ara..." aria-label="Kartlarda ara" autocomplete="off"></label><div class="count" id="count" aria-live="polite"></div></div>
+<div class="grid" id="cards">
+{% assign card_count = 0 %}
+{% assign files = site.static_files | sort: 'path' %}
+{% for file in files %}
+  {% assign prefix = file.path | slice: 0, 9 %}
+  {% assign extension = file.extname | downcase %}
+  {% if prefix == '/kartlar/' and extension == '.html' %}
+    {% assign card_count = card_count | plus: 1 %}
+    {% assign card_name = file.path | split: '/' | last | remove: '.html' | remove: '.HTML' | replace: '_', ' ' | replace: '-', ' ' %}
+    <a class="word-card" href="{{ file.path | relative_url | uri_escape }}"><span class="letter" aria-hidden="true">{{ card_name | slice: 0 | upcase | escape }}</span><h2>{{ card_name | escape }}</h2><small>Kartı aç →</small></a>
+  {% endif %}
+{% endfor %}
+{% for file in site.pages %}
+  {% assign prefix = file.path | slice: 0, 8 %}
+  {% assign extension = file.path | slice: -5, 5 | downcase %}
+  {% if prefix == 'kartlar/' and extension == '.html' %}
+    {% assign card_count = card_count | plus: 1 %}
+    {% assign card_name = file.path | split: '/' | last | remove: '.html' | remove: '.HTML' | replace: '_', ' ' | replace: '-', ' ' %}
+    <a class="word-card" href="{{ file.url | relative_url | uri_escape }}"><span class="letter" aria-hidden="true">{{ card_name | slice: 0 | upcase | escape }}</span><h2>{{ card_name | escape }}</h2><small>Kartı aç →</small></a>
+  {% endif %}
+{% endfor %}
+</div>
+{% if card_count == 0 %}<div class="empty"><strong>İlk kartını eklemeye hazır! ✨</strong>HTML dosyanı kartlar klasörüne yüklediğinde burada görünecek.<br><a class="upload" href="https://github.com/emre2305f-ai/english-cards/upload/main/kartlar">İlk kartımı yükle</a></div>{% endif %}
+<div class="empty" id="no-results" hidden><strong>Kart bulunamadı</strong>Farklı bir kelimeyle tekrar aramayı dene.</div>
+</section><footer class="foot"><span>Her gün küçük bir adım. ✨</span><span>Emre'nin İngilizce kütüphanesi</span></footer>
+</main>
+<script>
+const cards=[...document.querySelectorAll('.word-card')];const grid=document.getElementById('cards');cards.sort((a,b)=>a.querySelector('h2').textContent.localeCompare(b.querySelector('h2').textContent,'tr'));cards.forEach(c=>grid.appendChild(c));const search=document.getElementById('search'),counter=document.getElementById('count'),noResults=document.getElementById('no-results');const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'');function filterCards(){const term=norm(search.value.trim());let shown=0;for(const c of cards){const match=norm(c.querySelector('h2').textContent).includes(term);c.hidden=!match;if(match)shown++}counter.textContent=term?shown+' / '+cards.length+' kart':cards.length+' kart';noResults.hidden=!term||shown>0}search.addEventListener('input',filterCards);filterCards();
+</script>
+</body>
+</html>
